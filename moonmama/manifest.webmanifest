@@ -1,0 +1,17 @@
+{
+  "name": "Moon Mama Holland",
+  "short_name": "Moon Mama",
+  "description": "Handgemaakte edelstenen sieraden met betekenis",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4E8EB",
+  "theme_color": "#6C3B50",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

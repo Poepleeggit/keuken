@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moon Mama Holland</title>
+<meta name="description" content="Handgemaakte edelstenen sieraden met betekenis">
+<meta name="theme-color" content="#6C3B50">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moon Mama">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --plum: #6C3B50;
+  --plum-dark: #55293d;
+  --blush: #F4E8EB;
+  --blush-2: #E8D9DD;
+  --paper: #FFFBFC;
+  --ink: #3f3336;
+  --muted: #6f6165;
+  --ok: #3f7a52;
+  --sale: #a8324f;
+  --radius: 4px;
+  --tabs-h: 62px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --blush: #231a1e; --blush-2: #3a2c32; --paper: #2b2024;
+    --ink: #f1e6e9; --muted: #b9a8ae; --plum: #c98ba6; --plum-dark: #dba3bb;
+    --ok: #7cc293; --sale: #ff8fa8;
+  }
+  .btn { color: #231a1e; }
+  .btn.ghost { color: var(--ink); }
+  .bar { background: #3a1f2c; }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--blush); color: var(--ink);
+  font: 400 16px/1.5 Jost, system-ui, sans-serif;
+  padding-bottom: calc(var(--tabs-h) + var(--safe-b));
+}
+h1, h2, h3, .serif { font-family: Cardo, Georgia, serif; font-weight: 400; color: var(--plum); line-height: 1.2; }
+h1 { font-size: 30px; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 0 0 12px; }
+h3 { font-size: 19px; margin: 18px 0 6px; }
+a { color: var(--plum); }
+img { display: block; max-width: 100%; }
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+/* top */
+.bar { background: var(--plum); color: #fff; text-align: center; font-size: 13px; padding: calc(6px + var(--safe-t)) 12px 6px; letter-spacing: .02em; }
+header.top { background: var(--blush); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--blush-2); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 54px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: Cardo, serif; font-size: 22px; color: var(--plum); }
+.logo svg { width: 26px; height: 26px; }
+.iconbtn { background: none; border: 0; padding: 8px; color: var(--plum); border-radius: 50%; position: relative; }
+.iconbtn svg { width: 24px; height: 24px; display: block; }
+
+/* tabs */
+nav.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  height: calc(var(--tabs-h) + var(--safe-b)); padding-bottom: var(--safe-b);
+  background: var(--paper); border-top: 1px solid var(--blush-2);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+nav.tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; text-decoration: none; color: var(--muted); position: relative; }
+nav.tabs a svg { width: 24px; height: 24px; }
+nav.tabs a.on { color: var(--plum); font-weight: 600; }
+.badge-n { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--sale); color: #fff; font-size: 11px; font-weight: 600; display: grid; place-items: center; }
+.badge-n:empty { display: none; }
+
+/* common */
+main { min-height: 60vh; padding: 16px 0 32px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--plum); color: #fff; border: 1px solid var(--plum); border-radius: 3px; padding: 13px 22px; font-weight: 500; letter-spacing: .03em; text-decoration: none; }
+.btn:active { background: var(--plum-dark); }
+.btn.ghost { background: transparent; color: var(--plum); border-color: var(--blush-2); }
+.btn.block { display: flex; width: 100%; }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+.muted { color: var(--muted); }
+.row { display: flex; gap: 10px; align-items: center; }
+.sp { justify-content: space-between; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 16px 10px; margin: 0 -16px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; background: var(--paper); border: 1px solid var(--blush-2); color: var(--ink); border-radius: 999px; padding: 8px 16px; text-decoration: none; font-size: 15px; }
+.chip.on { background: var(--plum); border-color: var(--plum); color: #fff; }
+@media (prefers-color-scheme: dark) { .chip.on { color: #231a1e; } }
+.sec { margin: 28px 0 0; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.sec-h a { font-size: 14px; }
+
+/* hero */
+.hero { background: var(--plum); color: #fff; border-radius: var(--radius); padding: 28px 22px; position: relative; overflow: hidden; }
+.hero h1 { color: #fff; font-size: 32px; }
+.hero p { margin: 0 0 18px; opacity: .92; max-width: 34ch; }
+.hero .btn { background: #fff; color: var(--plum-dark); border-color: #fff; }
+.hero svg.moon { position: absolute; right: -30px; top: -20px; width: 170px; height: 170px; opacity: .16; }
+@media (prefers-color-scheme: dark) { .hero { background: #3a1f2c; } .hero .btn { color: #3a1f2c; } }
+
+/* grids */
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 20px 16px; } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 720px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+.tile { background: var(--paper); border: 1px solid var(--blush-2); border-radius: var(--radius); padding: 18px 14px; text-decoration: none; color: var(--plum); font-family: Cardo, serif; font-size: 18px; text-align: center; }
+.tile:active { background: var(--blush-2); }
+.card { position: relative; }
+.card .ph { display: block; aspect-ratio: 1; background: var(--blush-2); border-radius: var(--radius); overflow: hidden; position: relative; }
+.card .ph img { width: 100%; height: 100%; object-fit: cover; }
+.card .ti { display: block; margin-top: 8px; color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.3; }
+.price { font-weight: 600; color: var(--plum); font-size: 15px; }
+.price s { color: var(--muted); font-weight: 400; margin-right: 6px; }
+.price .from { font-weight: 400; color: var(--muted); font-size: 13px; margin-right: 3px; }
+.tag { position: absolute; top: 8px; left: 8px; background: var(--sale); color: #fff; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 3px; }
+.tag.dim { background: #6f6165; }
+.heart { position: absolute; top: 6px; right: 6px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255,255,255,.88); color: var(--plum); display: grid; place-items: center; }
+.heart svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.heart.on svg { fill: var(--sale); stroke: var(--sale); }
+
+/* controls */
+.tools { display: flex; gap: 10px; align-items: center; margin: 4px 0 14px; flex-wrap: wrap; }
+select, input[type=search], input[type=text], textarea {
+  font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--blush-2);
+  border-radius: 3px; padding: 11px 12px; width: 100%;
+}
+select { width: auto; }
+.switch { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.switch input { width: 18px; height: 18px; accent-color: var(--plum); }
+
+/* product */
+.pdp { display: grid; gap: 22px; }
+@media (min-width: 820px) { .pdp { grid-template-columns: 1fr 1fr; align-items: start; } }
+.gal .main { aspect-ratio: 1; background: var(--blush-2); border-radius: var(--radius); overflow: hidden; }
+.gal .main img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 8px; scrollbar-width: none; }
+.thumbs button { flex: none; width: 62px; height: 62px; padding: 0; border: 2px solid transparent; border-radius: 3px; overflow: hidden; background: none; opacity: .75; }
+.thumbs button.on { border-color: var(--plum); opacity: 1; }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.opt { margin: 16px 0; }
+.opt .lbl { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.opt .lbl b { color: var(--ink); font-weight: 600; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts button { background: var(--paper); border: 1px solid var(--blush-2); color: var(--ink); border-radius: 3px; padding: 9px 14px; font-size: 15px; text-align: left; }
+.opts button.on { border-color: var(--plum); box-shadow: inset 0 0 0 1px var(--plum); color: var(--plum); font-weight: 500; }
+.opts button.na { opacity: .45; text-decoration: line-through; }
+.usp { list-style: none; padding: 0; margin: 14px 0; font-size: 14px; color: var(--muted); }
+.usp li::before { content: "✓ "; color: var(--ok); font-weight: 600; }
+.desc { font-size: 15px; }
+.desc p { margin: 0 0 12px; }
+.desc ul { padding-left: 20px; }
+.desc h3 { font-size: 18px; }
+.stick { position: sticky; bottom: calc(var(--tabs-h) + var(--safe-b)); background: linear-gradient(transparent, var(--blush) 30%); padding: 14px 0 10px; margin-top: 8px; }
+
+/* cart */
+.line { display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--blush-2); }
+.line img { width: 76px; height: 76px; object-fit: cover; border-radius: 3px; background: var(--blush-2); }
+.line .t { color: var(--ink); text-decoration: none; line-height: 1.3; display: block; }
+.line .v { font-size: 13px; color: var(--muted); }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--blush-2); border-radius: 3px; margin-top: 8px; background: var(--paper); }
+.qty button { width: 36px; height: 36px; border: 0; background: none; font-size: 20px; color: var(--plum); }
+.qty span { min-width: 28px; text-align: center; }
+.rm { background: none; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; padding: 4px 0; display: block; margin-left: auto; margin-top: 6px; }
+.progress { background: var(--paper); border: 1px solid var(--blush-2); border-radius: var(--radius); padding: 12px 14px; margin: 4px 0 8px; font-size: 14px; }
+.meter { height: 6px; background: var(--blush-2); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--plum); transition: width .3s; }
+.sum { display: flex; justify-content: space-between; font-size: 18px; margin: 16px 0 12px; }
+
+/* misc */
+.empty { text-align: center; padding: 48px 12px; color: var(--muted); }
+.empty svg { width: 54px; height: 54px; color: var(--plum); opacity: .6; margin-bottom: 8px; }
+.skel { background: linear-gradient(90deg, var(--blush-2), var(--paper), var(--blush-2)); background-size: 200% 100%; animation: sh 1.2s infinite; border-radius: var(--radius); }
+@keyframes sh { to { background-position: -200% 0; } }
+.note { background: var(--paper); border: 1px solid var(--blush-2); border-radius: var(--radius); padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
+#toast { position: fixed; left: 50%; bottom: calc(var(--tabs-h) + var(--safe-b) + 14px); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--plum-dark); color: #fff; padding: 11px 18px; border-radius: 999px; z-index: 50; transition: .25s; font-size: 15px; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+@media (prefers-color-scheme: dark) { #toast { background: #f1e6e9; color: #231a1e; } }
+footer.f { text-align: center; font-size: 13px; color: var(--muted); padding: 8px 16px 24px; }
+:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="bar">Gratis verzending vanaf €40 · gratis armband cadeau vanaf €60</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#/" aria-label="Moon Mama Holland, naar home">
+      <svg viewBox="69 100 312 312" aria-hidden="true"><path d="M300 112a150 150 0 1 0 0 288 122 122 0 1 1 0-288z" fill="currentColor"/></svg>
+      Moon Mama Holland
+    </a>
+    <div class="row">
+      <button class="iconbtn" id="installBtn" hidden aria-label="Installeer de app" title="Installeer de app">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+      </button>
+      <a class="iconbtn" href="#/search" aria-label="Zoeken">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap" id="view"></div></main>
+<footer class="f">Handgemaakt in eigen atelier sinds 2020 · <a href="https://moonmamaholland.com" target="_blank" rel="noopener">moonmamaholland.com</a></footer>
+
+<nav class="tabs" aria-label="Hoofdmenu">
+  <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Home</a>
+  <a href="#/shop" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 7-9 11L3 10z"/><path d="M3 10h18M8 10l4 11 4-11M9 3l-1 7M15 3l1 7"/></svg>Shop</a>
+  <a href="#/search" data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoeken</a>
+  <a href="#/favorites" data-tab="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9.2C1.8 7.7 3.7 5 6.6 5c2 0 3.5 1.2 5.4 3.2C13.9 6.2 15.4 5 17.4 5c2.9 0 4.8 2.7 3.6 5.8C19 15.6 12 20 12 20z"/></svg>Favorieten</a>
+  <a href="#/cart" data-tab="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>Mandje<span class="badge-n" id="cartN"></span></a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ============ Configuratie ============ */
+const BASE = 'https://moonmamaholland.com';   // de Shopify-winkel
+const FREE_SHIP = 40;                           // gratis verzending vanaf
+const FREE_GIFT = 60;                           // gratis armband vanaf
+const CATALOG_TTL = 15 * 60 * 1000;             // catalogus-cache (ms)
+
+const CATS = [['Cadeaus','cadeaus'],['Armbanden','dames-sieraden'],['Kettingen','kettingen'],['Ringen','ringen'],['Edelstenen','edelstenen'],['Mannen','mannen-sieraden'],['Kerst','kerst'],['Giftsets','giftsets']];
+const MOMENTS = [['You can do it!','kracht'],['Bescherming','bescherming'],['Sterke vrouw','sterke-vrouw'],['Mama to be','mama-to-be'],['Nieuw begin','nieuw-begin'],['Geluk voor jou','geluk-voor-jou'],['Denk aan je','denk-aan-je'],['Vriendschap','vriendschap']];
+const STONES = [['Amethist','amethist'],['Aventurijn','aventurijn'],['Barnsteen','barnsteen'],['Bergkristal','bergkristal'],['Blauwe chalcedoon','blauwe-chalcedoon'],['Carneool','carneool'],['Dalmatiër jaspis','dalmatier-jaspis'],['Gouden driehoek','gouden-driehoek'],['Labradoriet','labradoriet'],['Lapis lazuli','lapis-lazuli'],['Maansteen','maansteen'],['Mosagaat','mosagaat'],['Rode jaspis','rode-jaspis'],['Rozenkwarts','rozenkwarts'],['Tijgeroog','tijgeroog'],['Wit agaat','wit-agaat'],['Zwarte onyx','zwarte-onyx']];
+const BEST = ['sterke-vrouw-armband','maansteen-ketting-2mm-met-maantje','initialen-armband-edelsteen-ontwerp-zelf','zonnehanger-sterke-vrouw','edelstenen-armband-3-stuks-20'];
+const LABEL = Object.fromEntries([...CATS, ...MOMENTS, ...STONES].map(([l, h]) => [h, l]));
+
+/* ============ Helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const view = $('#view');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = n => new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' }).format(n);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+};
+const pretty = h => h.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+const img = (src, w) => !src ? '' : src + (src.includes('?') ? '&' : '?') + 'width=' + w;
+const ICON_HEART = '<svg viewBox="0 0 24 24" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9.2C1.8 7.7 3.7 5 6.6 5c2 0 3.5 1.2 5.4 3.2C13.9 6.2 15.4 5 17.4 5c2.9 0 4.8 2.7 3.6 5.8C19 15.6 12 20 12 20z"/></svg>';
+const ICON_MOON = '<svg viewBox="69 100 312 312" class="moon" aria-hidden="true"><path d="M300 112a150 150 0 1 0 0 288 122 122 0 1 1 0-288z" fill="currentColor"/></svg>';
+
+let toastT;
+function toast(msg, href) {
+  const t = $('#toast');
+  t.innerHTML = href ? `${esc(msg)} · <a href="${href}" style="color:inherit;font-weight:600">Bekijk</a>` : esc(msg);
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), 2600);
+}
+
+/* ============ Data ============ */
+function norm(p) {
+  const vars = (p.variants || []).map(v => ({
+    id: v.id, title: v.title,
+    o: [v.option1, v.option2, v.option3].filter(x => x != null),
+    price: +v.price, cmp: v.compare_at_price ? +v.compare_at_price : 0,
+    ok: !!v.available, img: v.featured_image ? v.featured_image.src : null
+  }));
+  const prices = vars.map(v => v.price);
+  return {
+    id: p.id, h: p.handle, t: p.title, html: p.body_html || '', type: p.product_type || '',
+    tags: Array.isArray(p.tags) ? p.tags : String(p.tags || '').split(',').map(s => s.trim()).filter(Boolean),
+    opts: (p.options || []).map(o => ({ n: o.name, v: o.values })),
+    vars, imgs: (p.images || []).map(i => i.src),
+    min: prices.length ? Math.min(...prices) : 0, max: prices.length ? Math.max(...prices) : 0,
+    sale: vars.some(v => v.cmp > v.price), ok: vars.some(v => v.ok),
+    at: p.published_at || p.created_at || ''
+  };
+}
+
+const byHandle = new Map();
+let catalog = null, catalogP = null, offline = false;
+
+function loadCatalog() {
+  if (catalog) return Promise.resolve(catalog);
+  if (catalogP) return catalogP;
+  catalogP = (async () => {
+    const cached = store.get('mmh.catalog');
+    let all;
+    if (cached && Date.now() - cached.t < CATALOG_TTL) {
+      all = cached.all;
+    } else {
+      try {
+        all = [];
+        for (let page = 1; page <= 10; page++) {
+          const r = await fetch(`${BASE}/products.json?limit=250&page=${page}`);
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const j = await r.json();
+          all.push(...j.products.map(norm));
+          if (j.products.length < 250) break;
+        }
+        store.set('mmh.catalog', { t: Date.now(), all });
+        offline = false;
+      } catch (e) {
+        if (!cached) { catalogP = null; throw e; }
+        all = cached.all; offline = true;
+      }
+    }
+    all.sort((a, b) => b.at.localeCompare(a.at));
+    all.forEach(p => byHandle.set(p.h, p));
+    catalog = all;
+    return all;
+  })();
+  return catalogP;
+}
+
+const colCache = new Map();
+async function loadCollection(h) {
+  if (colCache.has(h)) return colCache.get(h);
+  const r = await fetch(`${BASE}/collections/${encodeURIComponent(h)}/products.json?limit=250`);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const list = (await r.json()).products.map(norm);
+  list.forEach(p => { if (!byHandle.has(p.h)) byHandle.set(p.h, p); });
+  colCache.set(h, list);
+  return list;
+}
+
+async function loadProduct(h) {
+  if (byHandle.has(h)) return byHandle.get(h);
+  try { await loadCatalog(); } catch { /* val terug op losse productfeed */ }
+  if (byHandle.has(h)) return byHandle.get(h);
+  const r = await fetch(`${BASE}/products/${encodeURIComponent(h)}.js`);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();            // .js-formaat: prijzen in centen
+  const p = norm({
+    id: j.id, handle: j.handle, title: j.title, body_html: j.description, product_type: j.type, tags: j.tags,
+    options: j.options.map(o => ({ name: o.name, values: o.values })),
+    images: (j.images || []).map(src => ({ src: src.startsWith('//') ? 'https:' + src : src })),
+    variants: j.variants.map(v => ({
+      id: v.id, title: v.title, option1: v.option1, option2: v.option2, option3: v.option3,
+      price: (v.price / 100).toFixed(2), compare_at_price: v.compare_at_price ? (v.compare_at_price / 100).toFixed(2) : null,
+      available: v.available, featured_image: v.featured_image ? { src: v.featured_image.src } : null
+    })),
+    published_at: j.published_at
+  });
+  byHandle.set(p.h, p);
+  return p;
+}
+
+/* ============ Favorieten & mandje ============ */
+let favs = store.get('mmh.favs', []);
+const isFav = h => favs.includes(h);
+function toggleFav(h) {
+  favs = isFav(h) ? favs.filter(x => x !== h) : [...favs, h];
+  store.set('mmh.favs', favs);
+}
+
+let cart = store.get('mmh.cart', []);      // [{v,q,h,t,vt,p,img}]
+let cartNote = store.get('mmh.note', '');
+const saveCart = () => { store.set('mmh.cart', cart); updateBadge(); };
+const cartCount = () => cart.reduce((s, l) => s + l.q, 0);
+const cartTotal = () => cart.reduce((s, l) => s + l.q * l.p, 0);
+function updateBadge() { const n = cartCount(); $('#cartN').textContent = n ? n : ''; }
+function addToCart(p, v) {
+  const hit = cart.find(l => l.v === v.id);
+  if (hit) hit.q++;
+  else cart.push({ v: v.id, q: 1, h: p.h, t: p.t, vt: p.opts.length === 1 && p.opts[0].n === 'Title' ? '' : v.o.join(' / '), p: v.price, img: v.img || p.imgs[0] || '' });
+  saveCart();
+}
+function checkoutUrl() {
+  const items = cart.map(l => `${l.v}:${l.q}`).join(',');
+  const note = cartNote.trim();
+  return `${BASE}/cart/${items}` + (note ? `?note=${encodeURIComponent(note)}` : '');
+}
+
+/* ============ Sjablonen ============ */
+function priceHTML(p) {
+  if (p.sale && p.min === p.max) {
+    const v = p.vars.find(v => v.cmp > v.price);
+    return `<span class="price"><s>${eur(v.cmp)}</s>${eur(p.min)}</span>`;
+  }
+  return `<span class="price">${p.min !== p.max ? '<span class="from">vanaf</span>' : ''}${eur(p.min)}</span>`;
+}
+function card(p) {
+  const tag = !p.ok ? '<span class="tag dim">Uitverkocht</span>' : p.sale ? '<span class="tag">Sale</span>' : '';
+  return `<article class="card">
+    <a class="ph" href="#/product/${esc(p.h)}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${esc(img(p.imgs[0], 500))}" alt="">${tag}</a>
+    <button class="heart ${isFav(p.h) ? 'on' : ''}" data-act="fav" data-h="${esc(p.h)}" aria-label="${isFav(p.h) ? 'Verwijder uit favorieten' : 'Bewaar als favoriet'}: ${esc(p.t)}">${ICON_HEART}</button>
+    <a class="ti" href="#/product/${esc(p.h)}">${esc(p.t)}</a>${priceHTML(p)}
+  </article>`;
+}
+const grid = list => `<div class="grid">${list.map(card).join('')}</div>`;
+const chips = (items, active) => `<div class="chips">${items.map(([l, h]) => `<a class="chip ${h === active ? 'on' : ''}" href="#/shop/${h}">${esc(l)}</a>`).join('')}</div>`;
+const skeleton = n => `<div class="grid">${Array.from({ length: n }, () => '<div><div class="skel" style="aspect-ratio:1"></div><div class="skel" style="height:14px;margin-top:10px;width:80%"></div></div>').join('')}</div>`;
+const errorBox = msg => `<div class="empty">${ICON_MOON.replace('class="moon"', '')}<p>${esc(msg)}</p><button class="btn" data-act="retry">Opnieuw proberen</button></div>`;
+const offlineNote = () => offline ? '<div class="note">Je bent offline of de shop is even niet bereikbaar. Je ziet de laatst opgeslagen collectie.</div>' : '';
+
+function clean(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('script,style,iframe,object,embed,form,link,meta').forEach(n => n.remove());
+  doc.querySelectorAll('*').forEach(n => {
+    [...n.attributes].forEach(a => { if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) n.removeAttribute(a.name); });
+    if (n.tagName === 'A') {
+      const href = n.getAttribute('href') || '';
+      const m = href.match(/moonmamaholland\.com\/(products|collections)\/([^/?#]+)/) || href.match(/^\/(products|collections)\/([^/?#]+)/);
+      if (m) n.setAttribute('href', m[1] === 'products' ? '#/product/' + m[2] : '#/shop/' + m[2]);
+      else { n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener'); }
+    }
+    if (n.tagName === 'IMG') n.setAttribute('loading', 'lazy');
+  });
+  return doc.body.innerHTML;
+}
+
+/* ============ Views ============ */
+async function home() {
+  view.innerHTML = `
+    <section class="hero">${ICON_MOON}
+      <h1>Edelstenen sieraden met betekenis</h1>
+      <p>Handgemaakt in ons eigen atelier. Altijd met een betekeniskaartje.</p>
+      <a class="btn" href="#/shop/all">Bekijk alles</a>
+    </section>
+    <section class="sec"><div class="sec-h"><h2>Shop per moment</h2></div>${chips(MOMENTS)}</section>
+    <section class="sec"><div class="sec-h"><h2>Categorieën</h2></div>
+      <div class="tiles">${CATS.map(([l, h]) => `<a class="tile" href="#/shop/${h}">${esc(l)}</a>`).join('')}</div></section>
+    <section class="sec" id="best"><div class="sec-h"><h2>Bestsellers</h2></div>${skeleton(4)}</section>
+    <section class="sec" id="new"><div class="sec-h"><h2>Nieuw</h2><a href="#/shop/all">Alles bekijken</a></div>${skeleton(4)}</section>`;
+  try {
+    const all = await loadCatalog();
+    const best = BEST.map(h => byHandle.get(h)).filter(Boolean);
+    $('#best').innerHTML = best.length ? `<div class="sec-h"><h2>Bestsellers</h2></div>${grid(best)}` : '';
+    $('#new').innerHTML = `<div class="sec-h"><h2>Nieuw</h2><a href="#/shop/all">Alles bekijken</a></div>${grid(all.filter(p => p.ok).slice(0, 8))}`;
+    if (offline) view.insertAdjacentHTML('afterbegin', offlineNote());
+  } catch {
+    $('#best').innerHTML = errorBox('De collectie kon niet worden geladen.');
+    $('#new').innerHTML = '';
+  }
+}
+
+async function shopIndex() {
+  view.innerHTML = `<h1>Shop</h1>
+    <a class="btn block" href="#/shop/all" style="margin:8px 0 22px">Alle sieraden</a>
+    <h2>Categorieën</h2><div class="tiles">${CATS.map(([l, h]) => `<a class="tile" href="#/shop/${h}">${esc(l)}</a>`).join('')}</div>
+    <h2 style="margin-top:28px">Per moment</h2><div class="tiles">${MOMENTS.map(([l, h]) => `<a class="tile" href="#/shop/${h}">${esc(l)}</a>`).join('')}</div>
+    <h2 style="margin-top:28px">Per edelsteen</h2><div class="tiles">${STONES.map(([l, h]) => `<a class="tile" href="#/shop/${h}">${esc(l)}</a>`).join('')}</div>`;
+}
+
+const shopState = { sort: 'new', stock: false };
+async function shop(h) {
+  if (!h) return shopIndex();
+  const title = h === 'all' ? 'Alle sieraden' : (LABEL[h] || pretty(h));
+  view.innerHTML = `<h1>${esc(title)}</h1><div id="body">${skeleton(8)}</div>`;
+  let list;
+  try { list = h === 'all' ? await loadCatalog() : await loadCollection(h); }
+  catch {
+    $('#body').innerHTML = errorBox('Deze collectie kon niet worden geladen.');
+    return;
+  }
+  const draw = () => {
+    let l = list.slice();
+    if (shopState.stock) l = l.filter(p => p.ok);
+    const s = shopState.sort;
+    if (s === 'low') l.sort((a, b) => a.min - b.min);
+    else if (s === 'high') l.sort((a, b) => b.min - a.min);
+    else if (s === 'az') l.sort((a, b) => a.t.localeCompare(b.t, 'nl'));
+    else l.sort((a, b) => b.at.localeCompare(a.at));
+    $('#grid').innerHTML = l.length ? grid(l) : '<div class="empty"><p>Geen producten gevonden.</p></div>';
+    $('#count').textContent = `${l.length} product${l.length === 1 ? '' : 'en'}`;
+  };
+  $('#body').innerHTML = `${offlineNote()}
+    <div class="tools">
+      <select id="sort" aria-label="Sorteren">
+        <option value="new">Nieuwste eerst</option><option value="low">Prijs laag-hoog</option>
+        <option value="high">Prijs hoog-laag</option><option value="az">Naam A-Z</option>
+      </select>
+      <label class="switch"><input type="checkbox" id="stock"> Op voorraad</label>
+      <span class="muted" id="count" style="margin-left:auto;font-size:14px"></span>
+    </div><div id="grid"></div>`;
+  $('#sort').value = shopState.sort; $('#stock').checked = shopState.stock;
+  $('#sort').onchange = e => { shopState.sort = e.target.value; draw(); };
+  $('#stock').onchange = e => { shopState.stock = e.target.checked; draw(); };
+  draw();
+}
+
+async function search(q) {
+  q = q || '';
+  view.innerHTML = `<h1>Zoeken</h1>
+    <input type="search" id="q" placeholder="Zoek op steen, betekenis of sieraad" value="${esc(q)}" autocomplete="off" enterkeyhint="search">
+    <div id="res" style="margin-top:16px">${skeleton(4)}</div>`;
+  let all;
+  try { all = await loadCatalog(); }
+  catch { $('#res').innerHTML = errorBox('De collectie kon niet worden geladen.'); return; }
+  const run = () => {
+    const terms = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) { $('#res').innerHTML = `<p class="muted">Probeer bijvoorbeeld “maansteen”, “kracht” of “initialen”.</p>${chips(STONES)}`; return; }
+    const hit = all.filter(p => { const hay = (p.t + ' ' + p.type + ' ' + p.tags.join(' ')).toLowerCase(); return terms.every(t => hay.includes(t)); });
+    $('#res').innerHTML = hit.length ? `<p class="muted">${hit.length} resultaat${hit.length === 1 ? '' : 'en'}</p>${grid(hit)}` : '<div class="empty"><p>Niets gevonden. Probeer een andere steen of omschrijving.</p></div>';
+  };
+  let t; $('#q').oninput = () => { clearTimeout(t); t = setTimeout(run, 150); };
+  run();
+  if (!q) $('#q').focus({ preventScroll: true });
+}
+
+async function favorites() {
+  if (!favs.length) {
+    view.innerHTML = `<h1>Favorieten</h1><div class="empty">${ICON_MOON.replace('class="moon"', '')}<p>Je hebt nog niets bewaard.<br>Tik op het hartje bij een sieraad.</p><a class="btn" href="#/shop/all">Ontdek de collectie</a></div>`;
+    return;
+  }
+  view.innerHTML = `<h1>Favorieten</h1>${skeleton(favs.length)}`;
+  try {
+    await loadCatalog();
+    const list = favs.map(h => byHandle.get(h)).filter(Boolean);
+    view.innerHTML = `<h1>Favorieten</h1>${grid(list)}`;
+  } catch { view.innerHTML = `<h1>Favorieten</h1>${errorBox('Favorieten konden niet worden geladen.')}`; }
+}
+
+async function product(h) {
+  view.innerHTML = `<div class="pdp"><div class="skel" style="aspect-ratio:1"></div><div><div class="skel" style="height:34px;width:80%"></div><div class="skel" style="height:20px;width:30%;margin-top:14px"></div></div></div>`;
+  let p;
+  try { p = await loadProduct(h); }
+  catch { view.innerHTML = errorBox('Dit product kon niet worden gevonden.'); return; }
+  document.title = p.t + ' · Moon Mama Holland';
+
+  const single = p.opts.length === 1 && p.opts[0].n === 'Title';
+  const first = p.vars.find(v => v.ok) || p.vars[0];
+  let sel = first ? first.o.slice() : [];
+  let cur = p.imgs[0];
+  const find = () => p.vars.find(v => v.o.every((x, i) => x === sel[i])) || first;
+
+  const draw = () => {
+    const v = find();
+    if (v && v.img) cur = v.img;
+    const opts = single ? '' : p.opts.map((o, i) => `
+      <div class="opt"><div class="lbl">${esc(o.n)}: <b>${esc(sel[i] || '')}</b></div>
+      <div class="opts" role="radiogroup" aria-label="${esc(o.n)}">${o.v.map(val => {
+        const avail = p.vars.some(x => x.o[i] === val && x.ok);
+        return `<button role="radio" aria-checked="${sel[i] === val}" class="${sel[i] === val ? 'on' : ''} ${avail ? '' : 'na'}" data-act="opt" data-i="${i}" data-v="${esc(val)}">${esc(val)}</button>`;
+      }).join('')}</div></div>`).join('');
+    const price = v && v.cmp > v.price ? `<span class="price" style="font-size:22px"><s>${eur(v.cmp)}</s>${eur(v.price)}</span>` : `<span class="price" style="font-size:22px">${eur(v ? v.price : p.min)}</span>`;
+    $('#pdp').innerHTML = `
+      <div class="gal">
+        <div class="main"><img src="${esc(img(cur, 900))}" alt="${esc(p.t)}"></div>
+        ${p.imgs.length > 1 ? `<div class="thumbs">${p.imgs.map(s => `<button class="${s === cur ? 'on' : ''}" data-act="thumb" data-src="${esc(s)}" aria-label="Afbeelding tonen"><img loading="lazy" src="${esc(img(s, 150))}" alt=""></button>`).join('')}</div>` : ''}
+      </div>
+      <div>
+        <div class="row sp" style="align-items:flex-start"><h1 style="margin:0">${esc(p.t)}</h1>
+          <button class="iconbtn" data-act="share" aria-label="Delen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg></button></div>
+        <div style="margin:8px 0 4px">${price}</div>
+        ${v && !v.ok ? '<div class="muted">Deze variant is helaas uitverkocht.</div>' : ''}
+        ${opts}
+        <div class="stick row">
+          <button class="btn" style="flex:1" data-act="add" ${v && v.ok ? '' : 'disabled'}>${v && v.ok ? 'In winkelmandje' : 'Uitverkocht'}</button>
+          <button class="btn ghost heartbtn" data-act="fav" data-h="${esc(p.h)}" aria-label="Favoriet" style="padding:13px 14px">${isFav(p.h) ? '♥' : '♡'}</button>
+        </div>
+        <ul class="usp"><li>Handgemaakt in eigen atelier</li><li>Binnen 1 tot 3 werkdagen verzonden</li><li>Altijd met betekeniskaartje</li><li>Gratis verzending vanaf €40</li></ul>
+        <div class="desc">${clean(p.html)}</div>
+        <p><a href="${BASE}/products/${esc(p.h)}" target="_blank" rel="noopener">Bekijk op de website</a></p>
+      </div>`;
+  };
+  view.innerHTML = '<div class="pdp" id="pdp"></div>';
+  draw();
+
+  productCtl = {
+    opt(i, val) { sel[i] = val; draw(); },
+    thumb(src) { cur = src; draw(); },
+    add() { const v = find(); if (!v || !v.ok) return; addToCart(p, v); toast('Toegevoegd aan je mandje', '#/cart'); },
+    share() {
+      const data = { title: p.t, url: `${BASE}/products/${p.h}` };
+      if (navigator.share) navigator.share(data).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(() => toast('Link gekopieerd'));
+    },
+    redraw: draw
+  };
+}
+let productCtl = null;
+
+function cartView() {
+  if (!cart.length) {
+    view.innerHTML = `<h1>Winkelmandje</h1><div class="empty">${ICON_MOON.replace('class="moon"', '')}<p>Je mandje is nog leeg.</p><a class="btn" href="#/shop/all">Verder winkelen</a></div>`;
+    return;
+  }
+  const total = cartTotal();
+  const toShip = Math.max(0, FREE_SHIP - total), toGift = Math.max(0, FREE_GIFT - total);
+  const msg = toShip > 0 ? `Nog <b>${eur(toShip)}</b> voor gratis verzending`
+    : toGift > 0 ? `Gratis verzending! Nog <b>${eur(toGift)}</b> voor een gratis armband 🎁`
+    : 'Gratis verzending en een gratis armband cadeau 🎁';
+  view.innerHTML = `<h1>Winkelmandje</h1>
+    <div class="progress">${msg}<div class="meter"><i style="width:${Math.min(100, total / FREE_GIFT * 100)}%"></i></div></div>
+    ${cart.map(l => `<div class="line">
+      <a href="#/product/${esc(l.h)}"><img src="${esc(img(l.img, 160))}" alt=""></a>
+      <div><a class="t" href="#/product/${esc(l.h)}">${esc(l.t)}</a>${l.vt ? `<div class="v">${esc(l.vt)}</div>` : ''}
+        <div class="qty"><button data-act="dec" data-v="${l.v}" aria-label="Minder">−</button><span>${l.q}</span><button data-act="inc" data-v="${l.v}" aria-label="Meer">+</button></div></div>
+      <div style="text-align:right"><div class="price">${eur(l.p * l.q)}</div><button class="rm" data-act="rm" data-v="${l.v}">Verwijder</button></div>
+    </div>`).join('')}
+    <label for="note" style="display:block;margin:18px 0 6px;font-size:14px" class="muted">Persoonlijke tekst voor op het kaartje (optioneel)</label>
+    <textarea id="note" rows="2" maxlength="200" placeholder="Bijvoorbeeld: Voor jou, je kan dit!">${esc(cartNote)}</textarea>
+    <div class="sum"><span>Subtotaal</span><b>${eur(total)}</b></div>
+    <p class="muted" style="font-size:13px;margin:0 0 12px">Verzendkosten en kortingscodes zie je bij het afrekenen op moonmamaholland.com.</p>
+    <a class="btn block" id="checkout" href="${esc(checkoutUrl())}">Afrekenen</a>`;
+  $('#note').oninput = e => { cartNote = e.target.value; store.set('mmh.note', cartNote); $('#checkout').href = checkoutUrl(); };
+}
+
+/* ============ Router ============ */
+const routes = [
+  [/^#\/product\/([^/?]+)/, product],
+  [/^#\/shop(?:\/([^/?]+))?/, shop],
+  [/^#\/search(?:\/(.*))?/, search],
+  [/^#\/favorites/, favorites],
+  [/^#\/cart/, cartView],
+  [/^#?\/?$/, home]
+];
+const tabOf = h => h.startsWith('#/shop') || h.startsWith('#/product') ? 'shop' : h.startsWith('#/search') ? 'search' : h.startsWith('#/favorites') ? 'favorites' : h.startsWith('#/cart') ? 'cart' : 'home';
+let navId = 0;
+async function route() {
+  const hash = location.hash || '#/';
+  const my = ++navId;
+  document.title = 'Moon Mama Holland';
+  productCtl = null;
+  document.querySelectorAll('nav.tabs a').forEach(a => {
+    const on = a.dataset.tab === tabOf(hash);
+    a.classList.toggle('on', on);
+    on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  });
+  for (const [re, fn] of routes) {
+    const m = hash.match(re);
+    if (m) {
+      window.scrollTo(0, 0);
+      await fn(...m.slice(1).map(x => x && decodeURIComponent(x)));
+      if (my !== navId) return;
+      return;
+    }
+  }
+  location.hash = '#/';
+}
+window.addEventListener('hashchange', route);
+
+/* ============ Acties (event delegation) ============ */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act === 'fav') {
+    e.preventDefault();
+    const h = el.dataset.h; toggleFav(h);
+    toast(isFav(h) ? 'Bewaard in favorieten' : 'Verwijderd uit favorieten');
+    if (location.hash.startsWith('#/favorites')) favorites();
+    else if (productCtl) productCtl.redraw();
+    else document.querySelectorAll(`.heart[data-h="${CSS.escape(h)}"]`).forEach(b => b.classList.toggle('on', isFav(h)));
+  } else if (act === 'opt' && productCtl) productCtl.opt(+el.dataset.i, el.dataset.v);
+  else if (act === 'thumb' && productCtl) productCtl.thumb(el.dataset.src);
+  else if (act === 'add' && productCtl) productCtl.add();
+  else if (act === 'share' && productCtl) productCtl.share();
+  else if (act === 'retry') { catalog = catalogP = null; colCache.clear(); route(); }
+  else if (['inc', 'dec', 'rm'].includes(act)) {
+    const l = cart.find(x => x.v === +el.dataset.v); if (!l) return;
+    if (act === 'inc') l.q = Math.min(99, l.q + 1);
+    else if (act === 'dec') l.q--;
+    else l.q = 0;
+    cart = cart.filter(x => x.q > 0); saveCart(); cartView();
+  }
+});
+
+/* ============ Installeren & service worker ============ */
+let deferred;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });
+$('#installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBtn').hidden = true; };
+window.addEventListener('appinstalled', () => { $('#installBtn').hidden = true; });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+updateBadge();
+route();
+</script>
+</body>
+</html>
